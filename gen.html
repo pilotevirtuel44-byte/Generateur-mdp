@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Générateur de mot de passe</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #020617;
+      padding: 24px;
+      border-radius: 12px;
+      width: 320px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 20px; margin-bottom: 16px; }
+    label { display: block; margin-top: 12px; }
+    input[type="number"] { width: 100%; padding: 6px; margin-top: 4px; }
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 16px;
+      padding: 10px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔐 Générateur de mot de passe</h1>
+
+    <label>
+      Longueur du mot de passe
+      <input type="number" id="length" min="6" max="64" value="16" />
+    </label>
+
+    <label><input type="checkbox" id="lower" checked /> Minuscules</label>
+    <label><input type="checkbox" id="upper" checked /> Majuscules</label>
+    <label><input type="checkbox" id="numbers" checked /> Chiffres</label>
+    <label><input type="checkbox" id="symbols" checked /> Symboles</label>
+
+    <button onclick="generate()">Générer</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function generate() {
+      const length = document.getElementById('length').value;
+      const lower = document.getElementById('lower').checked;
+      const upper = document.getElementById('upper').checked;
+      const numbers = document.getElementById('numbers').checked;
+      const symbols = document.getElementById('symbols').checked;
+
+      let chars = '';
+      if (lower) chars += 'abcdefghijklmnopqrstuvwxyz';
+      if (upper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (numbers) chars += '0123456789';
+      if (symbols) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+      if (!chars) {
+        document.getElementById('result').textContent = 'Sélectionne au moins une option.';
+        return;
+      }
+
+      let password = '';
+      for (let i = 0; i < length; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+
+      document.getElementById('result').textContent = password;
+    }
+  </script>
+</body>
+</html>
